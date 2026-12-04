@@ -5,7 +5,7 @@ export default function AboutPage() {
   return (
     <div className="about-scroll-container">
       <article className="about-editorial-column">
-        {/* Eyebrow & Hero Header */}
+        {/* Header */}
         <header className="about-hero">
           <span className="about-eyebrow">Architecture & Design Study</span>
           <h1 className="about-title">ProjectHorizon</h1>
@@ -16,9 +16,8 @@ export default function AboutPage() {
           </p>
         </header>
 
+        {/* Overview */}
         <hr className="about-divider" />
-
-        {/* System Architecture Section */}
         <section className="about-section">
           <h2>Overview</h2>
           <p>
@@ -27,14 +26,22 @@ export default function AboutPage() {
             aircraft positions without dropping a frame.
           </p>
           <p>
-            Most live data dashboards sacrifice visual smoothness when handling
+            Many live data dashboards sacrifice visual smoothness when handling
             high-frequency updates, leading to laggy map dragging, frozen
-            screens, and jarring error popups. <strong>ProjectHorizon</strong> pairs reliable
-            backend engineering with thoughtful interface design—combining a
-            background Web Worker pipeline and a rate-limit-safe FastAPI cache
-            with smooth animations and self-healing error states.
+            screens, and jarring error popups. <strong>ProjectHorizon</strong>{" "}
+            pairs reliable backend engineering with thoughtful interface
+            design—combining a background Web Worker pipeline and a
+            rate-limit-safe FastAPI cache with smooth animations and
+            self-healing error states.
           </p>
         </section>
+
+        {/* Architecture diagram & deep dive */}
+        <section className="about-section">
+          <h2>Architecture Diagram</h2>
+          <ArchitectureDiagram />
+        </section>
+
         <section className="about-section">
           <h2>Architecture Deep-Dive</h2>
           <ol>
@@ -89,8 +96,9 @@ export default function AboutPage() {
             <li>
               <strong>Smooth Transitions & Spatial Context</strong>
               <p>
-                Every animation in <strong>ProjectHorizon</strong> is designed to help users keep
-                their bearings rather than snapping abruptly between views.
+                Every animation in <strong>ProjectHorizon</strong> is designed
+                to help users keep their bearings rather than snapping abruptly
+                between views.
               </p>
               <ul>
                 <li>
@@ -115,8 +123,8 @@ export default function AboutPage() {
                 Live data feeds inevitably hit rate limits, server timeouts, and
                 dropped connections. Instead of crashing the screen or wiping
                 existing planes off the map when an error happens,
-                <strong> ProjectHorizon</strong> adapts based on whether cached data is already
-                available:
+                <strong> ProjectHorizon</strong> adapts based on whether cached
+                data is already available:
               </p>
               <ul>
                 <li>
@@ -137,17 +145,14 @@ export default function AboutPage() {
             </li>
           </ol>
         </section>
-        <section className="about-section">
-          <h2>Architecture Diagram</h2>
-          <ArchitectureDiagram />
-        </section>
 
-        {/* Open-Source Foundations & Citation */}
+        {/* Open-source foundations & citation */}
         <section className="about-section">
           <h2>Data & Open-Source Foundations</h2>
           <p>
-            <strong>ProjectHorizon</strong> is built entirely on open-source ecosystems and
-            public datasets. Live flight state vectors are sourced from the{" "}
+            <strong>ProjectHorizon</strong> is built entirely on open-source
+            ecosystems and public datasets. Live flight information is sourced
+            from the{" "}
             <a
               href="https://opensky-network.org"
               target="_blank"
@@ -155,8 +160,13 @@ export default function AboutPage() {
             >
               OpenSky Network
             </a>{" "}
-            public API dataset. If utilizing this data for research or academic
-            purposes, please cite the foundational paper:
+            public API dataset. Data is derived from ADS-B and Mode S
+            messages—this includes aircraft identity (ICAO24 transponder
+            address, call sign), timestamps, coordinates (latitude, longitude,
+            altitude), speed, and heading.
+            </p>
+            <p>If utilizing this data for research
+            or academic purposes, please cite the foundational paper:
           </p>
 
           <blockquote className="about-citation">
@@ -178,7 +188,7 @@ export default function AboutPage() {
           </p>
         </section>
 
-        {/* Creator Note Callout */}
+        {/* Creator note */}
         <aside className="about-card">
           <p>
             An independent creative engineering study by{" "}
@@ -187,7 +197,7 @@ export default function AboutPage() {
           </p>
         </aside>
 
-        {/* Legal Footer */}
+        {/* Legal footer */}
         <footer className="about-footer">
           <p>
             © 2026 Jennifer Williams. All rights reserved. This repository is
