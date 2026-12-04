@@ -53,7 +53,7 @@ const createTooltipContent = (flight, heading) => {
   `;
 };
 
-export default function LiveMap({ flights, flightsCache, searchQuery }) {
+export default function LiveMap({ flights, flightsCache, /* onDoubleClick */ searchQuery }) {
   const mapContainerRef = useRef(null);
   const mapRef = useRef(null);
   const tooltipRef = useRef(null);
@@ -77,12 +77,21 @@ export default function LiveMap({ flights, flightsCache, searchQuery }) {
       center: [-98.5795, 39.8283], // Center over North America by default
       zoom: 3,
       maxZoom: 12,
-      fadeDuration: 0, // Make map labels appear instantly (no blending) during zoom 
+      fadeDuration: 0, // Make map labels appear instantly (no blending) during zoom
       dragRotate: false, // Disables map rotation
       pitchWithRotate: false, // Locks 2D tilt angle
       pixelRatio: Math.min(window.devicePixelRatio, 1.5), // Cuts Retina GPU fill-rate load in half
       antialias: false, // Removes expensive multi-sample anti-aliasing passes on full-screen WebGL
     });
+
+    // Adds '+' and '-' zoom buttons, no compass
+    mapRef.current.addControl(
+      new maplibregl.NavigationControl({
+        showZoom: true,
+        showCompass: false,
+      }),
+      "bottom-right",
+    );
 
     // Initialize one reusable tooltip
     tooltipRef.current = new maplibregl.Popup({
@@ -105,11 +114,18 @@ export default function LiveMap({ flights, flightsCache, searchQuery }) {
         return;
       }
 
-      // if user clicks a marker, get the flight ID and corresponding flight data
+      // If user clicks a marker, get the flight ID and corresponding flight data
       const targetId = target.getAttribute("data-flight-id");
       const targetFlight = flightsCache.current[targetId];
 
       if (!targetFlight) return;
+
+      // Thinking about adding this...
+      // If user clicks the same marker twice (tooltip for that marker is currently open & ID matches),
+      // then do a simulated search to zoom in on the single plane
+      // if (tooltipRef.current.isOpen() && activeFlightIdRef.current === targetId) {
+      //   onDoubleClick(targetFlight.callsign);
+      // }
 
       // Set flight ID ref
       activeFlightIdRef.current = targetId;

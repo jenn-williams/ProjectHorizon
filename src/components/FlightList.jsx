@@ -60,7 +60,7 @@ export default function FlightList({ flights, onRowClick }) {
                   transform: `translateY(${virtualRow.start}px)`,
                   width: "100%",
                 }}
-                onClick={() => onRowClick(flight.callsign)}
+                onClick={() => onRowClick(flight.callsign)} // Simulate search to zoom in on single plane
               >
                 <div className="flight-title">
                   <img className="plane-icon" src="./light_plane.png" alt="Plane" />

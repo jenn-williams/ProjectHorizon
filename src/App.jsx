@@ -253,6 +253,7 @@ function App() {
                   flights={visibleMapFlights}
                   flightsCache={flightsCacheRef}
                   searchQuery={searchQuery}
+                  onDoubleClick={setSearchQuery} 
                 />
               </div>
               {activeError && !isBlockingError && (
