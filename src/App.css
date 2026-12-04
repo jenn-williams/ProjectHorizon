@@ -508,3 +508,40 @@ input::placeholder {
         opacity: 0;
     }
 }
+
+/* Mobile styles */
+@media (max-width: 850px) {
+    .performance-monitor {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .app-bar {
+        flex-direction: column;
+        height: 120px;
+        justify-content: center;
+        max-height: 150px;
+    }
+
+    .header-left {
+        margin-bottom: 10px;
+    }
+
+    .header-title {
+        font-size: 1.15rem;
+    }
+
+    .content-left {
+        display: none;
+    }
+
+    .content-right {
+        width: 100%;
+    }
+
+    div.about-scroll-container {
+        height: calc(100vh - 120px);
+        padding: 32px 24px;
+    }
+}
